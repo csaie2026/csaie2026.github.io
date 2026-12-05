@@ -617,3 +617,174 @@ ul.table-list li {
     padding: 15px;
   }
 }
+
+/* ========================================================================
+   Keynote Speakers page (normalized cards)
+   ======================================================================== */
+.speaker-card {
+  border: 1px solid #dfe6ec;
+  border-top: 5px solid #4c8cba;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  margin: 30px 0;
+  overflow: hidden;
+}
+
+.speaker-head {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  padding: 25px 30px;
+  background: linear-gradient(90deg, #f1f6fa 0%, #ffffff 100%);
+  border-bottom: 1px solid #e3e9ee;
+}
+
+.speaker-photo {
+  flex: 0 0 160px;
+  width: 160px;
+  height: 200px;
+  max-height: none;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 4px;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.speaker-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4c8cba;
+  color: #fff;
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.speaker-id {
+  flex: 1;
+  min-width: 0;
+}
+
+.speaker-badge {
+  display: inline-block;
+  background: #51ad43;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.speaker-id h3 {
+  margin: 0 0 12px 0;
+  font-size: 26px;
+  font-weight: 600;
+  color: #1f2d3d;
+}
+
+.speaker-meta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.speaker-meta li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  color: #555;
+  line-height: 1.4;
+}
+
+.speaker-meta i {
+  flex: 0 0 18px;
+  margin-top: 3px;
+  text-align: center;
+  color: #4c8cba;
+}
+
+.speaker-body {
+  padding: 10px 30px 25px 30px;
+}
+
+.speaker-section {
+  margin-top: 22px;
+}
+
+.speaker-section h4 {
+  margin: 0 0 10px 0;
+  padding-bottom: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #4c8cba;
+  border-bottom: 2px solid #51ad43;
+  display: inline-block;
+}
+
+.speaker-section p {
+  margin: 0 0 12px 0;
+}
+
+.speaker-section p.speaker-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2d3d;
+  text-align: left;
+  margin: 0;
+}
+
+.speaker-tba {
+  font-style: italic;
+  color: #888 !important;
+  font-weight: normal !important;
+}
+
+.speaker-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.speaker-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid #4c8cba;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #4c8cba;
+}
+
+.speaker-links a:hover {
+  background: #4c8cba;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .speaker-head {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 15px;
+  }
+
+  .speaker-meta li {
+    text-align: left;
+  }
+
+  .speaker-body {
+    padding: 5px 15px 20px 15px;
+  }
+
+  .speaker-id h3 {
+    font-size: 22px;
+  }
+}
