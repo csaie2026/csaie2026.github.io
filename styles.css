@@ -788,3 +788,357 @@ ul.table-list li {
     font-size: 22px;
   }
 }
+
+/* ========================================================================
+   CSAIE 2026 – Responsive, accessible keynote speaker gallery
+   ======================================================================== */
+
+#speakers .content-box {
+  padding: clamp(18px, 3vw, 34px);
+}
+
+#speakers .speakers-intro {
+  max-width: 780px;
+  margin: 0 auto 30px;
+  color: #5b6875;
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* Equal-height cards per row */
+#speakers .speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+#speakers .speaker-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #dce5ed;
+  border-top: 4px solid #4c8cba;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(31, 45, 61, 0.07);
+  overflow: hidden;
+  transition: box-shadow 180ms ease;
+}
+
+#speakers .speaker-card:hover {
+  box-shadow: 0 12px 28px rgba(31, 45, 61, 0.13);
+}
+
+/* Opened card takes the full row width */
+/* Opened card takes the full row width */
+#speakers .speaker-card:has(.speaker-details[open]) {
+  grid-column: 1 / -1;
+}
+
+#speakers .speaker-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#speakers .speaker-summary {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 22px;
+  cursor: pointer;
+  list-style: none;
+  outline: none;
+}
+
+#speakers .speaker-summary::-webkit-details-marker {
+  display: none;
+}
+#speakers .speaker-summary::marker {
+  content: "";
+}
+
+#speakers .speaker-summary:focus-visible {
+  outline: 3px solid #1769aa;
+  outline-offset: -5px;
+  border-radius: 10px;
+}
+
+#speakers .speaker-summary-identity {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+}
+
+#speakers .speaker-card-photo {
+  display: block;
+  flex: 0 0 104px;
+  width: 104px;
+  height: 116px;
+  max-height: none;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 9px;
+  border: 1px solid #e1e8ef;
+  background: #eef3f7;
+}
+
+#speakers .speaker-card-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(145deg, #4c8cba, #315f83);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+#speakers .speaker-summary-info {
+  min-width: 0;
+}
+
+#speakers .speaker-summary-info .speaker-badge {
+  margin: 0 0 7px;
+  padding: 4px 10px;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+}
+
+#speakers .speaker-summary-info h3 {
+  margin: 0 0 8px;
+  color: #1f2d3d;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* Info lines with icons */
+#speakers .speaker-card-meta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#speakers .speaker-card-meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 5px;
+  color: #566574;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+#speakers .speaker-card-meta i {
+  flex: 0 0 16px;
+  margin-top: 2px;
+  text-align: center;
+  color: #4c8cba;
+}
+
+/* Clamp affiliation when collapsed so all cards stay balanced */
+#speakers .speaker-card-meta .meta-affiliation {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#speakers .speaker-details[open] .meta-affiliation {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+#speakers .speaker-card-talk {
+  flex: 1; /* pushes the hint to the bottom of every card */
+  margin-top: 19px;
+  padding-top: 15px;
+  border-top: 1px solid #e8edf2;
+}
+
+#speakers .speaker-card-talk-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+  color: #4c8cba;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+#speakers .speaker-card-talk-title {
+  margin: 0;
+  color: #26394b;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* Expand hint */
+#speakers .speaker-expand-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+  color: #3479a8;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#speakers .speaker-expand-hint::after {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+}
+
+#speakers .hint-open {
+  display: none;
+}
+#speakers .speaker-details[open] .hint-open {
+  display: inline;
+}
+#speakers .speaker-details[open] .hint-closed {
+  display: none;
+}
+#speakers .speaker-details[open] .speaker-expand-hint::after {
+  content: "−";
+}
+
+/* Expanded content: two columns on desktop */
+#speakers .speaker-expanded-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  padding: 4px 22px 24px;
+  border-top: 1px solid #e8edf2;
+  animation: speakerReveal 180ms ease-out;
+}
+
+#speakers .speaker-expanded-body .speaker-section {
+  margin-top: 20px;
+}
+#speakers .speaker-expanded-body .speaker-section-wide {
+  grid-column: 1 / -1;
+}
+
+#speakers .speaker-expanded-body .speaker-section h4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#speakers .speaker-expanded-body p {
+  text-align: left;
+  line-height: 1.7;
+}
+
+#speakers .speaker-expanded-body .speaker-title {
+  color: #1f2d3d;
+  font-size: 17px;
+}
+
+#speakers .speaker-expanded-body .speaker-links a {
+  min-height: 40px;
+}
+
+@keyframes speakerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  #speakers .speaker-expanded-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  #speakers .speakers-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  #speakers .speaker-summary {
+    padding: 18px;
+  }
+  #speakers .speaker-card-photo {
+    flex-basis: 88px;
+    width: 88px;
+    height: 100px;
+  }
+  #speakers .speaker-summary-info h3 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  #speakers .speaker-summary-identity {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  #speakers .speaker-card-photo {
+    flex-basis: 74px;
+    width: 74px;
+    height: 88px;
+  }
+  #speakers .speaker-summary {
+    padding: 14px;
+  }
+  #speakers .speaker-card-meta li {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #speakers .speaker-card,
+  #speakers .speaker-expanded-body {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Desktop/tablet only: an opened card of the right column moves in front
+   of its left neighbour, which then drops down next to the following card */
+@media (min-width: 761px) {
+  #speakers .speaker-card:nth-child(1) {
+    order: 2;
+  }
+  #speakers .speaker-card:nth-child(2) {
+    order: 4;
+  }
+  #speakers .speaker-card:nth-child(3) {
+    order: 6;
+  }
+  #speakers .speaker-card:nth-child(4) {
+    order: 8;
+  }
+  #speakers .speaker-card:nth-child(5) {
+    order: 10;
+  }
+
+  #speakers .speaker-card:nth-child(2):has(.speaker-details[open]) {
+    order: 1;
+  }
+  #speakers .speaker-card:nth-child(4):has(.speaker-details[open]) {
+    order: 5;
+  }
+}
