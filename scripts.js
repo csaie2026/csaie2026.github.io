@@ -84,3 +84,29 @@ navLinks.forEach((link) => {
     }
   });
 });
+
+// 5. Scroll to the speaker card when its details are opened
+document.querySelectorAll("#speakers .speaker-details").forEach((details) => {
+  details.addEventListener("toggle", () => {
+    if (!details.open) return;
+
+    requestAnimationFrame(() => {
+      const card = details.closest(".speaker-card");
+      if (!card) return;
+
+      const navbar = document.querySelector(".tm-navbar-wrapper");
+      const offset = (navbar ? navbar.offsetHeight : 0) + 15;
+
+      const top = card.getBoundingClientRect().top + window.scrollY - offset;
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      window.scrollTo({
+        top,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    });
+  });
+});
