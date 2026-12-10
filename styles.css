@@ -1142,3 +1142,391 @@ ul.table-list li {
     order: 5;
   }
 }
+
+/* ========================================================================
+   CSAIE'26 programme page – scoped styles; preserves the existing site theme
+   ======================================================================== */
+#program .program-page {
+  padding: clamp(18px, 3vw, 34px);
+}
+#program .program-heading > h2 {
+  margin-bottom: 10px;
+}
+#program .program-intro {
+  max-width: 820px;
+  margin: 0 auto 26px;
+  text-align: center;
+  color: #5b6875;
+}
+#program .program-venue {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  gap: 16px 22px;
+  padding: 20px;
+  border: 1px solid #dce6ee;
+  border-left: 5px solid #4c8cba;
+  border-radius: 8px;
+  background: linear-gradient(110deg, #f1f6fa, #fff 70%);
+}
+#program .venue-copy {
+  align-self: center;
+}
+#program .venue-kicker {
+  color: #4c8cba;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+#program .venue-copy h3 {
+  margin: 8px 0;
+  color: #1f2d3d;
+  font-size: 25px;
+}
+#program .venue-copy p {
+  margin: 0 0 12px;
+  text-align: left;
+  color: #596775;
+}
+#program .venue-copy p i {
+  color: #4c8cba;
+  margin-right: 5px;
+}
+#program .venue-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 3px;
+  background: #4c8cba;
+  color: #fff;
+  font-weight: 700;
+}
+#program .venue-map-link:hover {
+  background: #51ad43;
+  color: #fff;
+}
+#program .venue-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-self: center;
+}
+#program .venue-photos a {
+  display: block;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e8edf2;
+}
+#program .venue-photos img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  max-height: none;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+#program .venue-photos a:hover img {
+  transform: scale(1.04);
+}
+#program .venue-map {
+  grid-column: 1 / -1;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid #d8e0e7;
+}
+#program .venue-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#program .program-day-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 25px 0 34px;
+}
+#program .program-day-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 17px;
+  border: 1px solid #d7e2eb;
+  border-radius: 3px;
+  color: #315f83;
+  font-weight: 700;
+}
+#program .program-day-nav a span {
+  color: #758391;
+  font-size: 12px;
+  font-weight: 500;
+}
+#program .program-day-nav a:hover {
+  border-color: #4c8cba;
+  background: #4c8cba;
+  color: #fff;
+}
+#program .program-day-nav a:hover span {
+  color: #fff;
+}
+#program .program-day {
+  margin: 34px 0 42px;
+  scroll-margin-top: 80px;
+}
+#program .program-day-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #4c8cba;
+  margin-bottom: 15px;
+}
+#program .day-number {
+  display: grid;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: #4c8cba;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+#program .program-day-title h3 {
+  margin: 0 0 3px;
+  color: #1f2d3d;
+  font-size: clamp(19px, 2vw, 24px);
+}
+#program .program-day-title p {
+  margin: 0;
+  color: #758391;
+  font-size: 13px;
+  text-align: left;
+}
+#program .program-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+#program .program-item {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr);
+  gap: 0;
+  border: 1px solid #e1e7ec;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fff;
+}
+#program .program-item > time {
+  display: block;
+  padding: 17px 12px;
+  background: #f1f5f8;
+  color: #315f83;
+  font-weight: 800;
+  font-size: 14px;
+  text-align: center;
+  border-right: 1px solid #e1e7ec;
+}
+#program .program-item > div {
+  min-width: 0;
+  padding: 14px 18px;
+}
+#program .program-item h4 {
+  margin: 0 0 5px;
+  color: #26394b;
+  font-size: 16px;
+  font-weight: 700;
+}
+#program .program-item p {
+  margin: 4px 0;
+  text-align: left;
+}
+#program .program-note {
+  color: #6d7a86;
+  font-style: italic;
+}
+#program .keynote-item {
+  border-left: 4px solid #4c8cba;
+}
+#program .program-label {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: #eaf3f9;
+  color: #3479a8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+#program .session-chair {
+  margin-top: 9px !important;
+  padding-top: 8px;
+  border-top: 1px solid #edf0f3;
+  color: #657482;
+  font-size: 13px;
+}
+#program .session-chair i {
+  color: #4c8cba;
+  margin-right: 5px;
+}
+#program .break-item > time {
+  background: #f4f6f7;
+  color: #657482;
+}
+#program .break-item h4 {
+  color: #687783;
+  font-weight: 600;
+}
+#program .parallel-sessions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 12px;
+}
+#program .session-room {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #dce6ee;
+  border-top: 3px solid #51ad43;
+  border-radius: 4px;
+  background: #fbfcfd;
+}
+#program .session-room h5 {
+  margin: 0 0 6px;
+  color: #1f2d3d;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+#program .session-room h5 i {
+  margin-right: 5px;
+  color: #4c8cba;
+}
+#program .session-president {
+  margin: 0 0 10px !important;
+  color: #687783;
+  font-size: 12px;
+  font-style: italic;
+}
+#program .paper-list {
+  margin: 0;
+  padding-left: 20px;
+  color: #414d58;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#program .paper-list li {
+  padding: 0 0 9px 3px;
+}
+#program .paper-list li:last-child {
+  padding-bottom: 0;
+}
+#program .paper-list li::marker {
+  color: #4c8cba;
+  font-weight: 800;
+}
+#program .paper-list b {
+  color: #315f83;
+  white-space: nowrap;
+}
+#program .paper-list span {
+  color: #6b7884;
+}
+#program .poster-list {
+  columns: 2;
+  column-gap: 34px;
+}
+#program .poster-list li {
+  break-inside: avoid;
+}
+#program .tour-item {
+  border-left: 4px solid #51ad43;
+}
+#program .tour-item h4 i {
+  color: #51ad43;
+  margin-right: 7px;
+}
+#program .closing-item {
+  border-left: 4px solid #51ad43;
+}
+#program .closing-item h4 i {
+  color: #51ad43;
+  margin-right: 7px;
+}
+#program .program-footnote {
+  margin: 28px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #e6ebef;
+  color: #7b8791;
+  font-size: 12px;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  #program .program-venue {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+  #program .venue-photos img {
+    height: 105px;
+  }
+  #program .venue-map {
+    height: 190px;
+  }
+  #program .program-item {
+    grid-template-columns: 1fr;
+  }
+  #program .program-item > time {
+    padding: 8px 12px;
+    text-align: left;
+    border-right: 0;
+    border-bottom: 1px solid #e1e7ec;
+  }
+  #program .program-item > div {
+    padding: 13px;
+  }
+  #program .parallel-sessions {
+    grid-template-columns: 1fr;
+  }
+  #program .poster-list {
+    columns: 1;
+  }
+}
+@media (max-width: 420px) {
+  #program .venue-photos {
+    grid-template-columns: 1fr 1fr;
+  }
+  #program .venue-photos a:last-child {
+    display: none;
+  }
+  #program .program-day-title {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  #program .day-number {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+  }
+  #program .program-day-title h3 {
+    font-size: 18px;
+  }
+  #program .program-day-nav {
+    gap: 6px;
+  }
+  #program .program-day-nav a {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #program .venue-photos img {
+    transition: none;
+  }
+}
